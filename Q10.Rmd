@@ -1,0 +1,23 @@
+---
+title: "Q10"
+output: github_document
+---
+
+## Part A
+
+```{r}
+
+```
+
+## Part B
+
+```{r}
+
+```
+
+## Part C
+
+```{r}
+
+```
+

@@ -1,0 +1,29 @@
+---
+title: "Q8"
+output: github_document
+---
+
+## Part A
+
+```{r}
+
+```
+
+## Part B
+
+```{r}
+
+```
+
+## Part C
+
+```{r}
+
+```
+
+## Part D
+
+```{r}
+
+```
+
