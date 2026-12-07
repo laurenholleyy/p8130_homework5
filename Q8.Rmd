@@ -3,16 +3,32 @@ title: "Q8"
 output: github_document
 ---
 
+```{r message=FALSE}
+library(tidyverse)
+```
+
 ## Part A
 
 ```{r}
+df = read.csv("data/Q8_data.csv")
 
+df$xc = df$baseline - 50
+df$arm = factor(df$arm, levels = c("Control", "A", "B"))
+```
+
+```{r}
+fit = lm(y ~ xc * arm, data = df)
+coef(fit)
+length(coef(fit))
+df.residual(fit)
 ```
 
 ## Part B
 
 ```{r}
-
+new = expand.grid(xc = c(0, 10), arm = c("Control", "A", "B"))
+new$fitted = round(predict(fit, newdata = new), 4)
+new
 ```
 
 ## Part C
