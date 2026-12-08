@@ -3,21 +3,42 @@ title: "Q10"
 output: github_document
 ---
 
+```{r}
+library(tidyverse)
+
+df = read.csv("data/Q10_data.csv")
+```
+
 ## Part A
 
 ```{r}
+fit = lm(y ~ x + x_near + z, data = df)
 
+aux_x = lm(x ~ x_near + z, data = df)
+vif_x = 1 / (1 - summary(aux_x)$r.squared)
+
+aux_xnear = lm(x_near ~ x + z, data = df)
+vif_xnear = 1 / (1 - summary(aux_xnear)$r.squared)
+
+aux_z = lm(z ~ x + x_near, data = df)
+vif_z = 1 / (1 - summary(aux_z)$r.squared)
+
+round(c(x = vif_x, x_near = vif_xnear, z = vif_z), 4)
 ```
 
 ## Part B
 
 ```{r}
-
+tab = data.frame(id = df$id,
+  r = rstandard(fit), h = hatvalues(fit),
+  DFFITS = dffits(fit), Cook = cooks.distance(fit))
+round(tab[order(-tab$Cook)[1:3], ], 4)
 ```
 
 ## Part C
 
 ```{r}
-
+reduced = lm(y ~ x + x_near + z, data = df[df$id != 44, ])
+round(cbind(full = coef(fit), no44 = coef(reduced)), 4)
 ```
 

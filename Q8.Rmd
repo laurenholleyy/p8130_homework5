@@ -5,13 +5,13 @@ output: github_document
 
 ```{r message=FALSE}
 library(tidyverse)
+
+df = read.csv("data/Q8_data.csv")
 ```
 
 ## Part A
 
 ```{r}
-df = read.csv("data/Q8_data.csv")
-
 df$xc = df$baseline - 50
 df$arm = factor(df$arm, levels = c("Control", "A", "B"))
 ```
