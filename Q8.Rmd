@@ -34,12 +34,17 @@ new
 ## Part C
 
 ```{r}
-
+reduced = lm(y ~ xc + arm, data = df)
+anova(reduced, fit)
 ```
 
 ## Part D
 
 ```{r}
-
+df2 = df
+df2$arm = relevel(df2$arm, ref = "B")
+fit2 = lm(y ~ xc * arm, data = df2)
+coef(fit2)[1]
+max(abs(fitted(fit) - fitted(fit2)))
 ```
 
